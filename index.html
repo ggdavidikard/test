@@ -2,23 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta id="fie-viewport" name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <script>
-      (function () {
-        var meta = document.getElementById('fie-viewport');
-        function setFieViewport() {
-          if (!meta) return;
-          var isPhone = Math.min(screen.width || innerWidth, screen.height || innerHeight) <= 900;
-          var isPortrait = window.matchMedia('(orientation: portrait)').matches;
-          meta.setAttribute('content', isPhone && !isPortrait
-            ? 'width=1024, initial-scale=1.0, viewport-fit=cover'
-            : 'width=device-width, initial-scale=1.0, viewport-fit=cover');
-        }
-        setFieViewport();
-        window.addEventListener('orientationchange', function () { setTimeout(setFieViewport, 80); });
-        window.addEventListener('resize', setFieViewport);
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -482,24 +466,18 @@ React keys must be passed directly to JSX without using spread:
     .fie-rotate-kicker { color: #94a3b8; font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; margin-bottom: 16px; }
     .fie-rotate-title { margin: 0; font-size: clamp(23px, 6vw, 30px); line-height: 1.12; font-weight: 850; letter-spacing: -.04em; }
     .fie-rotate-copy { max-width: 290px; margin: 12px 0 0; color: #aab7c9; font-size: 14px; line-height: 1.55; }
-    #fie-rotate-screen * { box-sizing:border-box; }
-    #fie-rotate-screen:before { content:""; position:absolute; width: min(76vw,440px); aspect-ratio:1; border:1px solid #ffffff12; border-radius:50%; animation:fie-orbit 12s linear infinite; }
-    #fie-rotate-screen:after { content:""; position:absolute; width:min(58vw,330px); aspect-ratio:1; border:1px solid #ffffff0b; border-radius:50%; }
-    .fie-rotate-visual { width:250px; height:205px; margin:22px 0 17px; position:relative; display:grid; place-items:center; perspective:700px; }
-    .fie-rotate-glow { position:absolute; width:150px; height:90px; border-radius:50%; background:#fff; opacity:.10; filter:blur(38px); animation:fie-glow 2.8s ease-in-out infinite; }
-    .fie-rotate-phone { position:relative; width:82px; height:150px; border:3px solid #fff; border-radius:19px; background:#fff; box-shadow:0 0 0 1px #777,0 22px 55px #000,inset 0 0 0 1px #0002; transform:rotate(0deg); animation:fie-turn-phone 3.2s cubic-bezier(.65,0,.25,1) infinite; transform-origin:center; }
-    .fie-rotate-phone:before { content:""; position:absolute; z-index:2; top:6px; left:50%; transform:translateX(-50%); width:25px; height:5px; border-radius:9px; background:#111; }
-    .fie-rotate-phone:after { content:""; position:absolute; inset:15px 5px 5px; border-radius:11px; background:linear-gradient(145deg,#f5f5f5,#d8d8d8); border:1px solid #c7c7c7; }
-    .fie-rotate-arrow { position:absolute; width:225px; height:175px; overflow:visible; }
-    .fie-rotate-arrow path { fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:5 8; animation:fie-arrow-flow 1.25s linear infinite; }
-    .fie-rotate-hint { display:inline-flex; align-items:center; gap:9px; padding:10px 15px; border:1px solid #ffffff30; border-radius:999px; color:#e5e5e5; background:#ffffff08; font-size:11px; font-weight:650; }
-    .fie-rotate-dot { width:6px; height:6px; border-radius:50%; background:#fff; box-shadow:0 0 10px #fff; animation:fie-dot 1.4s ease-in-out infinite; }
-    @keyframes fie-turn-phone { 0%,10% { transform:rotate(0deg) scale(1); } 42%,58% { transform:rotate(90deg) scale(1.04); } 88%,100% { transform:rotate(90deg) scale(1); } }
-    @keyframes fie-arrow-flow { to { stroke-dashoffset:-26; } }
-    @keyframes fie-glow { 0%,100% { opacity:.06; transform:scale(.85); } 50% { opacity:.16; transform:scale(1.15); } }
-    @keyframes fie-dot { 0%,100% { opacity:.45; transform:scale(.8); } 50% { opacity:1; transform:scale(1.25); } }
-    @keyframes fie-orbit { to { transform:rotate(360deg); } }
-    @media (prefers-reduced-motion:reduce) { #fie-rotate-screen:before,.fie-rotate-phone,.fie-rotate-arrow path,.fie-rotate-glow,.fie-rotate-dot { animation:none !important; } .fie-rotate-phone { transform:rotate(90deg); } }
+    .fie-rotate-visual { width: 230px; height: 190px; margin: 22px 0 18px; position: relative; display: grid; place-items: center; }
+    .fie-rotate-glow { position: absolute; width: 164px; height: 110px; border-radius: 50%; background: #3b82f6; opacity: .13; filter: blur(28px); }
+    .fie-rotate-phone { position: relative; width: 76px; height: 142px; border: 4px solid #dbeafe; border-radius: 17px; background: linear-gradient(145deg,#1e293b,#0f172a); box-shadow: 0 0 0 2px #64748b, 0 18px 45px #0009, inset 0 0 0 1px #ffffff22; transform: rotate(0deg); animation: fie-turn-phone 2.8s cubic-bezier(.6,0,.3,1) infinite; }
+    .fie-rotate-phone:before { content: ""; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 23px; height: 4px; border-radius: 8px; background: #64748b; }
+    .fie-rotate-phone:after { content: ""; position: absolute; inset: 17px 7px 10px; border-radius: 7px; background: linear-gradient(135deg,#1d4ed8,#0f172a 72%); opacity: .9; }
+    .fie-rotate-arrow { position: absolute; width: 190px; height: 150px; overflow: visible; opacity: .95; }
+    .fie-rotate-arrow path { fill: none; stroke: #60a5fa; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 7 8; animation: fie-arrow-flow 1.5s linear infinite; }
+    .fie-rotate-hint { display: inline-flex; align-items: center; gap: 9px; padding: 10px 15px; border: 1px solid #334155; border-radius: 999px; color: #dbeafe; background: #ffffff09; font-size: 12px; font-weight: 650; }
+    .fie-rotate-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px #34d399; }
+    @keyframes fie-turn-phone { 0%, 12% { transform: rotate(0deg); } 48%, 72% { transform: rotate(90deg); } 100% { transform: rotate(90deg); } }
+    @keyframes fie-arrow-flow { to { stroke-dashoffset: -30; } }
+    @media (prefers-reduced-motion: reduce) { .fie-rotate-phone, .fie-rotate-arrow path { animation: none !important; } .fie-rotate-phone { transform: rotate(90deg); } }
   </style>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
     <div id="root"></div>
